@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PosterCarousel from "@/components/PosterCarousel";
 import { ButtonLink, Eyebrow, Headline, Section } from "@/components/ui";
 import {
   org, vision, pillars, programmes, calendar2026,
@@ -78,14 +79,15 @@ export default function Home() {
       <Section className="bg-forest-50" id="festival">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <Image
-              src={festival.finale.poster}
-              alt={`${festival.name} ${festival.finale.name}, ${festival.finale.date} at ${festival.finale.venue}`}
-              width={904}
-              height={1280}
-              className="mx-auto w-full max-w-sm rounded-card shadow-xl ring-1 ring-forest-900/10 lg:max-w-none"
-              priority
-            />
+            <div className="mx-auto w-full max-w-sm lg:max-w-none">
+              <PosterCarousel
+                items={festival.finale.flyers}
+                label="Grand Finale and Christmas Carol flyers"
+                noun="flyer"
+                perView="single"
+                priority
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-7">

@@ -19,13 +19,30 @@ export default function PosterCarousel({
   items,
   label = "CCGG campaign graphics",
   noun = "campaign",
+  perView = "multi",
+  priority = false,
 }: {
   items: Campaign[];
   /** Names the carousel for screen readers. */
   label?: string;
   /** Used in the previous and next button labels. */
   noun?: string;
+  /**
+   * "multi" fans the posters out, up to three across on a wide screen.
+   * "single" shows one at a time, for a narrow column where a fanned
+   * row would shrink each poster past readability.
+   */
+  perView?: "multi" | "single";
+  /** Eager-loads the first slide, for a carousel above the fold. */
+  priority?: boolean;
 }) {
+  const single = perView === "single";
+  const slideWidth = single
+    ? "w-full"
+    : "w-[78%] sm:w-[46%] lg:w-[31%]";
+  const sizes = single
+    ? "(max-width: 1024px) 92vw, 40vw"
+    : "(max-width: 640px) 78vw, (max-width: 1024px) 46vw, 31vw";
   const trackRef = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
   const [atStart, setAtStart] = useState(true);
@@ -84,7 +101,7 @@ export default function PosterCarousel({
         {items.map((c, i) => (
           <li
             key={c.src}
-            className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]"
+            className={`${slideWidth} shrink-0 snap-start`}
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${items.length}`}
           >
@@ -95,7 +112,8 @@ export default function PosterCarousel({
                   alt={c.alt ?? c.title}
                   width={1080}
                   height={1350}
-                  sizes="(max-width: 640px) 78vw, (max-width: 1024px) 46vw, 31vw"
+                  sizes={sizes}
+                  priority={priority && i === 0}
                   className="h-auto w-full"
                 />
               </div>
