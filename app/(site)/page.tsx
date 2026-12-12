@@ -79,7 +79,7 @@ export default function Home() {
       <Section className="bg-forest-50" id="festival">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <div className="mx-auto w-full max-w-sm lg:max-w-none">
+            <div className="mx-auto w-full max-w-sm">
               <PosterCarousel
                 items={festival.finale.flyers}
                 label="Grand Finale and Christmas Carol flyers"

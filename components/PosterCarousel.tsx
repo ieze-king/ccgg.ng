@@ -133,6 +133,12 @@ export default function PosterCarousel({
       </ul>
 
       <div className="mt-6 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          {single && (
+            <p className="text-xs font-bold tracking-[0.14em] text-ink/55 uppercase">
+              {noun} {index + 1} of {items.length}
+            </p>
+          )}
         <ul className="flex items-center gap-2" aria-hidden="true">
           {items.map((c, i) => (
             <li key={c.src}>
@@ -147,6 +153,7 @@ export default function PosterCarousel({
             </li>
           ))}
         </ul>
+        </div>
 
         <div className="flex items-center gap-2">
           <button
