@@ -200,15 +200,10 @@ export const assessmentSequence = [
 export const festival = {
   name: "CCGG Community & Civic Festival",
   theme: "Our Faith • Our Community • Our Future",
-  /** Official registration portal, run by CIDJAP. Responses stay with them. */
-  registrationUrl: "https://forms.gle/YKUcrb6gXkK6bQtX8",
-  /** Entries are judged; prizes are handed out at the finale. */
-  registrationOpen: false,
   prize: "Over \u20a610,000,000 in prizes",
   enquiryPhone: "09037576995",
   /** The enquiry line on the flyers carries a WhatsApp mark, so it is reachable there. */
   enquiryWhatsApp: "https://wa.me/2349037576995",
-  flyer: "/posters/festival-flyer.jpg",
   /**
    * The closing event of the 2026 festival: prizes handed to the competition
    * winners, followed by a carol night. This is the live event now, so it
@@ -232,20 +227,6 @@ export const festival = {
       "Praise night",
     ],
   },
-  openTo:
-    "Young people, mothers, fathers, youths, parishes, choirs and talented individuals",
-  featuring: [
-    "Choral Competition",
-    "Talent Hunt / Creativity",
-    "CWO Dance Competition",
-    "CMO Wisdom Challenge",
-    "Youth Sports Competition",
-    "Community Development Ideas",
-    "Good Governance / Leadership Debate",
-    "Carol of 9 Lessons",
-    "Cultural Expression",
-    "Civic Education",
-  ],
   categories: [
     { name: "Music", items: "Choir · solo singing · original song · civic song · hymn arrangement" },
     { name: "Culture", items: "Igbo proverbs · cultural dance · storytelling · drama · cultural presentation" },

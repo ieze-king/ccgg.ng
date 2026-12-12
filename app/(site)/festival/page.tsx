@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ButtonLink, Eyebrow, Headline, Section } from "@/components/ui";
 import { festival } from "@/lib/content";
 import { getSiteSettings } from "@/lib/site";
-import RegisterCTA from "@/components/RegisterCTA";
 
 export const metadata: Metadata = {
   title: "Civic Festival",
@@ -146,10 +145,6 @@ export default async function Festival() {
             <ButtonLink href="/get-involved" variant="dark">Get involved</ButtonLink>
           </div>
         </div>
-      </Section>
-
-      <Section className="bg-forest-50">
-        <RegisterCTA />
       </Section>
     </>
   );
