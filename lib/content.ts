@@ -116,7 +116,10 @@ export const pillars: Pillar[] = [
 export type Campaign = {
   src: string;
   title: string;
-  blurb: string;
+  /** Rendered as a caption. Omit for a gallery that shows images alone. */
+  blurb?: string;
+  /** Image alt text. Falls back to the title when not given. */
+  alt?: string;
 };
 
 /** Published campaign graphics, as distributed on social and via parishes. */
@@ -222,6 +225,28 @@ export const festival = {
     venue: "Main Bowl, International Conference Centre (ICC), Enugu",
     venueShort: "ICC Enugu",
     poster: "/posters/grand-finale.jpg",
+    /**
+     * The three flyers the organisers circulated. They carry the same
+     * details in three designs, so they run as a gallery rather than
+     * one being picked as canonical.
+     */
+    flyers: [
+      {
+        src: "/posters/grand-finale.jpg",
+        title: "Grand Finale and Christmas Carol",
+        alt: "CCGG Community Festival Grand Finale and Christmas Carol. Sunday 20 December 2026, 2:00 p.m., Main Bowl, International Conference Centre, Enugu. Faith that cares, leadership that serves.",
+      },
+      {
+        src: "/posters/grand-finale-choir.jpg",
+        title: "Grand Finale and Christmas Carol",
+        alt: "Grand Finale and Christmas Carol flyer showing the CCGG choir. A night of praise and a celebration of culture, talent and unity, featuring an award presentation and praise night. Sunday 20 December, 2 p.m., Main Bowl, International Conference Centre.",
+      },
+      {
+        src: "/posters/grand-finale-classic.jpg",
+        title: "Grand Finale and Christmas Carol",
+        alt: "Grand Finale and Christmas Carol flyer. A night of praise and a celebration of culture, talent and unity, featuring an award presentation and praise night. Sunday 20 December, 2 p.m., Main Bowl, International Conference Centre.",
+      },
+    ],
     featuring: [
       "Award presentation to the winners of the Community Festival competition",
       "Praise night",

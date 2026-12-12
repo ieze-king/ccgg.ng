@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import PosterCarousel from "@/components/PosterCarousel";
 import { ButtonLink, Eyebrow, Headline, Section } from "@/components/ui";
 import { festival } from "@/lib/content";
 import { getSiteSettings } from "@/lib/site";
@@ -65,23 +65,15 @@ export default async function Festival() {
         </div>
       </Section>
 
-      {/* Poster beside the running order, so the flyer people were sent on
-          WhatsApp is recognisable here too. */}
+      {/* The running order, then every flyer the organisers circulated, so
+          whichever one somebody was sent on WhatsApp is recognisable here. */}
       <Section className="bg-forest-50">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <Image
-              src={finale.poster}
-              alt={`${finale.name}, ${finale.date}, ${finale.time}, at ${finale.venue}`}
-              width={904}
-              height={1280}
-              className="mx-auto w-full max-w-sm rounded-card shadow-xl ring-1 ring-forest-900/10 lg:max-w-none"
-              priority
-            />
-          </div>
-          <div className="lg:col-span-7">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
             <Eyebrow>On the night</Eyebrow>
-            <ul className="mt-8 space-y-4">
+          </div>
+          <div className="lg:col-span-8">
+            <ul className="space-y-4">
               {finale.featuring.map((f) => (
                 <li key={f} className="flex gap-4 border-b border-forest-900/10 pb-4">
                   <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold-500" aria-hidden="true" />
@@ -106,6 +98,19 @@ export default async function Festival() {
               </dl>
             )}
           </div>
+        </div>
+
+        <div className="mt-14">
+          <Eyebrow>The Flyers</Eyebrow>
+          <p className="mt-5 mb-9 max-w-2xl text-[15px] leading-relaxed text-ink/70">
+            Share whichever one you like. They all carry the same date, time
+            and venue.
+          </p>
+          <PosterCarousel
+            items={finale.flyers}
+            label="Grand Finale and Christmas Carol flyers"
+            noun="flyer"
+          />
         </div>
       </Section>
 

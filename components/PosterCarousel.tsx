@@ -5,13 +5,27 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Campaign } from "@/lib/content";
 
 /**
- * Swipeable campaign gallery.
+ * Swipeable poster gallery, used for both the campaign graphics and the
+ * festival flyers.
  *
  * Native horizontal scrolling with CSS snap does the work, so touch
  * swipe, trackpad, keyboard and screen readers all behave correctly
  * without a carousel library. The buttons drive the same scroll.
+ *
+ * An item without a `blurb` renders as the image alone, which suits
+ * flyers that already carry their own text.
  */
-export default function PosterCarousel({ items }: { items: Campaign[] }) {
+export default function PosterCarousel({
+  items,
+  label = "CCGG campaign graphics",
+  noun = "campaign",
+}: {
+  items: Campaign[];
+  /** Names the carousel for screen readers. */
+  label?: string;
+  /** Used in the previous and next button labels. */
+  noun?: string;
+}) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
   const [atStart, setAtStart] = useState(true);
@@ -60,7 +74,7 @@ export default function PosterCarousel({ items }: { items: Campaign[] }) {
       className="relative"
       role="group"
       aria-roledescription="carousel"
-      aria-label="CCGG campaign graphics"
+      aria-label={label}
     >
       <ul
         ref={trackRef}
@@ -78,21 +92,23 @@ export default function PosterCarousel({ items }: { items: Campaign[] }) {
               <div className="overflow-hidden rounded-card ring-1 ring-black/10">
                 <Image
                   src={c.src}
-                  alt={c.title}
+                  alt={c.alt ?? c.title}
                   width={1080}
                   height={1350}
                   sizes="(max-width: 640px) 78vw, (max-width: 1024px) 46vw, 31vw"
                   className="h-auto w-full"
                 />
               </div>
-              <figcaption className="mt-4">
-                <h3 className="font-display text-[15px] leading-snug font-bold text-forest-900">
-                  {c.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink/60">
-                  {c.blurb}
-                </p>
-              </figcaption>
+              {c.blurb && (
+                <figcaption className="mt-4">
+                  <h3 className="font-display text-[15px] leading-snug font-bold text-forest-900">
+                    {c.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink/60">
+                    {c.blurb}
+                  </p>
+                </figcaption>
+              )}
             </figure>
           </li>
         ))}
@@ -119,7 +135,7 @@ export default function PosterCarousel({ items }: { items: Campaign[] }) {
             type="button"
             onClick={() => scrollBy(-1)}
             disabled={atStart}
-            aria-label="Previous campaign"
+            aria-label={`Previous ${noun}`}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/20 text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-forest-900"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -130,7 +146,7 @@ export default function PosterCarousel({ items }: { items: Campaign[] }) {
             type="button"
             onClick={() => scrollBy(1)}
             disabled={atEnd}
-            aria-label="Next campaign"
+            aria-label={`Next ${noun}`}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/20 text-forest-900 transition-colors hover:border-forest-900 hover:bg-forest-900 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-forest-900"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
