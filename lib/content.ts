@@ -203,7 +203,6 @@ export const assessmentSequence = [
 export const festival = {
   name: "CCGG Community & Civic Festival",
   theme: "Our Faith • Our Community • Our Future",
-  prize: "Over \u20a610,000,000 in prizes",
   enquiryPhone: "09037576995",
   /** The enquiry line on the flyers carries a WhatsApp mark, so it is reachable there. */
   enquiryWhatsApp: "https://wa.me/2349037576995",

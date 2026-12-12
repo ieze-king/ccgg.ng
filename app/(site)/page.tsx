@@ -118,12 +118,6 @@ export default function Home() {
                   {festival.finale.venue}
                 </dd>
               </div>
-              <div>
-                <dt className="text-xs font-bold tracking-[0.16em] text-ink/45 uppercase">Awards</dt>
-                <dd className="mt-1 font-display text-xl font-bold text-gold-600">
-                  {festival.prize}
-                </dd>
-              </div>
             </dl>
 
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ink/70">
