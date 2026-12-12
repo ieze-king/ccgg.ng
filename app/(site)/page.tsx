@@ -74,15 +74,15 @@ export default function Home() {
         <div className="torn-gold h-7 w-full" aria-hidden="true" />
       </section>
 
-      {/* ── Festival: the flagship event, and imminent ─────────── */}
+      {/* ── Festival finale: the live event, eight days out ── */}
       <Section className="bg-forest-50" id="festival">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <Image
-              src={festival.flyer}
-              alt={`${festival.name}, flag-off ${festival.flagOff}`}
-              width={845}
-              height={1200}
+              src={festival.finale.poster}
+              alt={`${festival.name} ${festival.finale.name}, ${festival.finale.date} at ${festival.finale.venue}`}
+              width={904}
+              height={1280}
               className="mx-auto w-full max-w-sm rounded-card shadow-xl ring-1 ring-forest-900/10 lg:max-w-none"
               priority
             />
@@ -91,18 +91,33 @@ export default function Home() {
           <div className="lg:col-span-7">
             <Eyebrow>Flagship Event</Eyebrow>
             <Headline as="h2" className="mt-5 text-[clamp(1.9rem,4vw,3rem)] leading-[1.05] text-forest-900">
-              {festival.name}
+              {festival.finale.name}
             </Headline>
+            <p className="mt-4 font-display text-sm font-bold tracking-[0.08em] text-gold-600 uppercase">
+              {festival.finale.tagline}
+            </p>
 
             <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
               <div>
-                <dt className="text-xs font-bold tracking-[0.16em] text-ink/45 uppercase">Flag-off</dt>
+                <dt className="text-xs font-bold tracking-[0.16em] text-ink/45 uppercase">Date</dt>
                 <dd className="mt-1 font-display text-xl font-bold text-forest-900">
-                  <time dateTime={festival.flagOffISO}>{festival.flagOff}</time>
+                  <time dateTime={festival.finale.dateISO}>{festival.finale.date}</time>
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold tracking-[0.16em] text-ink/45 uppercase">Prizes</dt>
+                <dt className="text-xs font-bold tracking-[0.16em] text-ink/45 uppercase">Time</dt>
+                <dd className="mt-1 font-display text-xl font-bold text-forest-900">
+                  {festival.finale.time}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-bold tracking-[0.16em] text-ink/45 uppercase">Venue</dt>
+                <dd className="mt-1 font-display text-xl font-bold text-forest-900">
+                  {festival.finale.venue}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-bold tracking-[0.16em] text-ink/45 uppercase">Awards</dt>
                 <dd className="mt-1 font-display text-xl font-bold text-gold-600">
                   {festival.prize}
                 </dd>
@@ -110,12 +125,12 @@ export default function Home() {
             </dl>
 
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ink/70">
-              {festival.openTo} are invited to take part, across talent,
-              creativity, music, culture, sports and civic engagement.
+              {festival.finale.blurb} It closes the {festival.name}, and
+              everyone is welcome.
             </p>
 
             <ul className="mt-6 flex flex-wrap gap-2">
-              {festival.featuring.map((f) => (
+              {festival.finale.featuring.map((f) => (
                 <li
                   key={f}
                   className="rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-forest-700 ring-1 ring-forest-900/10"
@@ -126,23 +141,22 @@ export default function Home() {
             </ul>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
+              <ButtonLink href="/festival">Festival details</ButtonLink>
               <a
-                href={festival.registrationUrl}
+                href={festival.enquiryWhatsApp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-forest-950 transition-colors hover:bg-gold-600"
+                className="inline-flex items-center gap-2 rounded-full bg-forest-900 px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-forest-800"
               >
-                Register now
+                Enquiries on WhatsApp
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
-              <ButtonLink href="/festival" variant="dark">Festival details</ButtonLink>
             </div>
 
             <p className="mt-5 text-xs leading-relaxed text-ink/50">
-              Registration opens in a new tab. The form asks for file uploads,
-              so a Google account is needed. Enquiries: {festival.enquiryPhone}.
+              Enquiries: {festival.enquiryPhone}, on call or WhatsApp.
             </p>
           </div>
         </div>

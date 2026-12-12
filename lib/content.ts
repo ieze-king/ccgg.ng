@@ -202,12 +202,36 @@ export const festival = {
   theme: "Our Faith • Our Community • Our Future",
   /** Official registration portal, run by CIDJAP. Responses stay with them. */
   registrationUrl: "https://forms.gle/YKUcrb6gXkK6bQtX8",
-  registrationOpen: true,
-  flagOff: "24 October 2026",
-  flagOffISO: "2026-10-24",
+  /** Entries are judged; prizes are handed out at the finale. */
+  registrationOpen: false,
   prize: "Over \u20a610,000,000 in prizes",
   enquiryPhone: "09037576995",
+  /** The enquiry line on the flyers carries a WhatsApp mark, so it is reachable there. */
+  enquiryWhatsApp: "https://wa.me/2349037576995",
   flyer: "/posters/festival-flyer.jpg",
+  /**
+   * The closing event of the 2026 festival: prizes handed to the competition
+   * winners, followed by a carol night. This is the live event now, so it
+   * leads the banner, the homepage and the festival page.
+   */
+  finale: {
+    name: "Grand Finale and Christmas Carol",
+    tagline: "Faith that Cares \u00b7 Leadership that Serves",
+    blurb:
+      "A night of praise, and a celebration of culture, talent and unity.",
+    date: "Sunday, 20 December 2026",
+    dateShort: "Sunday 20 December",
+    dateISO: "2026-12-20",
+    time: "2:00 p.m. prompt",
+    timeShort: "2 p.m.",
+    venue: "Main Bowl, International Conference Centre (ICC), Enugu",
+    venueShort: "ICC Enugu",
+    poster: "/posters/grand-finale.jpg",
+    featuring: [
+      "Award presentation to the winners of the Community Festival competition",
+      "Praise night",
+    ],
+  },
   openTo:
     "Young people, mothers, fathers, youths, parishes, choirs and talented individuals",
   featuring: [

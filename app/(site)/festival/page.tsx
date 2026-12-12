@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ButtonLink, Eyebrow, Headline, Section } from "@/components/ui";
 import { festival } from "@/lib/content";
 import { getSiteSettings } from "@/lib/site";
@@ -6,65 +7,116 @@ import RegisterCTA from "@/components/RegisterCTA";
 
 export const metadata: Metadata = {
   title: "Civic Festival",
-  description: `${festival.name}: ${festival.theme}`,
+  description: `${festival.finale.name}, ${festival.finale.date} at ${festival.finale.venue}.`,
 };
 
 export const revalidate = 60;
 
 export default async function Festival() {
   const settings = await getSiteSettings();
+  const { finale } = festival;
 
   return (
     <>
+      {/* The finale is days away, so it takes the hero rather than the
+          festival overview it closes. */}
       <Section className="bg-forest-900 text-white">
-        <Eyebrow>Annual Flagship Event</Eyebrow>
+        <Eyebrow>{festival.name}</Eyebrow>
         <Headline as="h1" className="mt-6 max-w-3xl text-[clamp(2.1rem,5vw,3.6rem)] leading-[1.02] text-white">
-          {festival.name}
+          {finale.name}
         </Headline>
         <p className="mt-6 font-display text-lg font-bold tracking-[0.06em] text-gold-500 uppercase">
-          {festival.theme}
+          {finale.tagline}
         </p>
         <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/65">
-          Parishes across Enugu State compete across music, culture, civic
-          intelligence, digital media, sport and community impact.
+          {finale.blurb} Prizes go to the parishes and individuals who came
+          through the festival competition, and the evening closes with carols.
         </p>
-        {(settings.festivalDates || settings.festivalVenue) && (
-          <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
-            {settings.festivalDates && (
-              <div>
-                <dt className="text-xs font-bold tracking-[0.16em] text-white/45 uppercase">Dates</dt>
-                <dd className="mt-1 font-display text-lg font-bold text-gold-500">{settings.festivalDates}</dd>
-              </div>
-            )}
-            {settings.festivalVenue && (
-              <div>
-                <dt className="text-xs font-bold tracking-[0.16em] text-white/45 uppercase">Venue</dt>
-                <dd className="mt-1 font-display text-lg font-bold text-gold-500">{settings.festivalVenue}</dd>
-              </div>
-            )}
-          </dl>
-        )}
-        <div className="mt-9">
+
+        <dl className="mt-9 flex flex-wrap gap-x-12 gap-y-5">
+          <div>
+            <dt className="text-xs font-bold tracking-[0.16em] text-white/45 uppercase">Date</dt>
+            <dd className="mt-1 font-display text-lg font-bold text-gold-500">
+              <time dateTime={finale.dateISO}>{finale.date}</time>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs font-bold tracking-[0.16em] text-white/45 uppercase">Time</dt>
+            <dd className="mt-1 font-display text-lg font-bold text-gold-500">{finale.time}</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-bold tracking-[0.16em] text-white/45 uppercase">Venue</dt>
+            <dd className="mt-1 font-display text-lg font-bold text-gold-500">{finale.venue}</dd>
+          </div>
+        </dl>
+
+        <div className="mt-9 flex flex-wrap items-center gap-4">
           <a
-            href={festival.registrationUrl}
+            href={festival.enquiryWhatsApp}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-bold text-forest-950 transition-colors hover:bg-gold-600"
           >
-            Register now
+            Enquiries on WhatsApp
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
+          <p className="text-sm text-white/55">Or call {festival.enquiryPhone}</p>
         </div>
       </Section>
 
+      {/* Poster beside the running order, so the flyer people were sent on
+          WhatsApp is recognisable here too. */}
       <Section className="bg-forest-50">
-        <RegisterCTA />
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <Image
+              src={finale.poster}
+              alt={`${finale.name}, ${finale.date}, ${finale.time}, at ${finale.venue}`}
+              width={904}
+              height={1280}
+              className="mx-auto w-full max-w-sm rounded-card shadow-xl ring-1 ring-forest-900/10 lg:max-w-none"
+              priority
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <Eyebrow>On the night</Eyebrow>
+            <ul className="mt-8 space-y-4">
+              {finale.featuring.map((f) => (
+                <li key={f} className="flex gap-4 border-b border-forest-900/10 pb-4">
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold-500" aria-hidden="true" />
+                  <span className="text-[15px] leading-relaxed text-ink/75">{f}</span>
+                </li>
+              ))}
+            </ul>
+            {(settings.festivalDates || settings.festivalVenue) && (
+              <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+                {settings.festivalDates && (
+                  <div>
+                    <dt className="text-xs font-bold tracking-[0.16em] text-ink/45 uppercase">Festival dates</dt>
+                    <dd className="mt-1 font-display text-lg font-bold text-forest-900">{settings.festivalDates}</dd>
+                  </div>
+                )}
+                {settings.festivalVenue && (
+                  <div>
+                    <dt className="text-xs font-bold tracking-[0.16em] text-ink/45 uppercase">Festival venue</dt>
+                    <dd className="mt-1 font-display text-lg font-bold text-forest-900">{settings.festivalVenue}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
+          </div>
+        </div>
       </Section>
 
       <Section className="bg-white">
         <Eyebrow>Competition Categories</Eyebrow>
+        <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink/70">
+          {festival.theme}. Parishes across Enugu State competed across music,
+          culture, civic intelligence, digital media, sport and community
+          impact. The winners are announced at the Grand Finale.
+        </p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {festival.categories.map((c) => (
             <article key={c.name} className="rounded-card border border-forest-900/10 p-6">
@@ -91,19 +143,13 @@ export default async function Festival() {
             </p>
           </div>
           <div className="lg:col-span-4 lg:justify-self-end">
-            <a
-              href={festival.registrationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-forest-900 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-forest-800"
-            >
-              Register now
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+            <ButtonLink href="/get-involved" variant="dark">Get involved</ButtonLink>
           </div>
         </div>
+      </Section>
+
+      <Section className="bg-forest-50">
+        <RegisterCTA />
       </Section>
     </>
   );

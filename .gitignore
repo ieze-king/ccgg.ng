@@ -16,3 +16,4 @@ ccgg.assets/
 
 # content backups are data, not code, and this repo is public
 backups/
+tsconfig.tsbuildinfo

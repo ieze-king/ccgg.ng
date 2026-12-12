@@ -1,7 +1,7 @@
 import { festival } from "@/lib/content";
 
 /**
- * Registration lives on a Google Form run by CIDJAB, so responses stay in
+ * Registration lives on a Google Form run by CIDJAP, so responses stay in
  * their hands and never touch this site.
  *
  * It is linked rather than embedded: an iframe creates a nested scroll box
@@ -11,6 +11,12 @@ import { festival } from "@/lib/content";
  * The Google sign-in notice is deliberate. The form takes file uploads, and
  * Google requires an account for those, so a login screen is unavoidable.
  * Saying so here means nobody meets it as a surprise.
+ *
+ * `festival.registrationOpen` controls the claim this block makes. With the
+ * competition judged and prizes due at the Grand Finale, it no longer says
+ * entries are open; the form stays reachable for anyone CIDJAP is still
+ * taking details from. Flip the flag in lib/content.ts when the next cycle
+ * opens.
  */
 export default function RegisterCTA({
   variant = "light",
@@ -18,6 +24,7 @@ export default function RegisterCTA({
   variant?: "light" | "gold";
 }) {
   const gold = variant === "gold";
+  const open = festival.registrationOpen;
 
   return (
     <div
@@ -38,7 +45,7 @@ export default function RegisterCTA({
           }`}
           aria-hidden="true"
         />
-        Registration is open
+        {open ? "Registration is open" : "Take part in the festival"}
       </p>
 
       <h2
@@ -46,7 +53,9 @@ export default function RegisterCTA({
           gold ? "text-white" : "text-forest-950"
         }`}
       >
-        Register for the {festival.name}
+        {open
+          ? `Register for the ${festival.name}`
+          : `Join the ${festival.name}`}
       </h2>
 
       <p
@@ -54,9 +63,21 @@ export default function RegisterCTA({
           gold ? "text-white/75" : "text-forest-950/75"
         }`}
       >
-        {festival.openTo} are all invited to take part, across talent,
-        creativity, music, culture, sports and civic engagement. Choose your
-        programme on the form and it will take you to the right section.
+        {open ? (
+          <>
+            {festival.openTo} are all invited to take part, across talent,
+            creativity, music, culture, sports and civic engagement. Choose your
+            programme on the form and it will take you to the right section.
+          </>
+        ) : (
+          <>
+            Entries for this cycle have been judged and the winners are
+            announced at the {festival.finale.name} on {festival.finale.date}.
+            If you want your parish, choir or group counted in the next round,
+            send your details through the festival form and CIDJAP will come
+            back to you.
+          </>
+        )}
       </p>
 
       <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -70,7 +91,7 @@ export default function RegisterCTA({
               : "bg-forest-900 text-white hover:bg-forest-800"
           }`}
         >
-          Open the registration form
+          {open ? "Open the registration form" : "Send your details"}
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M7 17 17 7M9 7h8v8"
@@ -99,7 +120,7 @@ export default function RegisterCTA({
           Facebook.
         </p>
         <p className={`mt-2 text-[13px] ${gold ? "text-white/45" : "text-forest-950/55"}`}>
-          Powered by CIDJAB in collaboration with CCGG.
+          Powered by CIDJAP in collaboration with CCGG.
         </p>
       </div>
     </div>
